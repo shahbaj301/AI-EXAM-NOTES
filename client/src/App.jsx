@@ -24,6 +24,7 @@ function App() {
   return (
     <>
     <Routes>
+      <Route path='/index.html' element={<Navigate to="/" replace/>}/>
       <Route path='/' element={userData? <Home/> : <Navigate to="/auth" replace/>}/>
       <Route path='/auth' element={userData ? <Navigate to="/" replace/> : <Auth/>}/>
       <Route path='/history' element={userData? <History/> : <Navigate to="/auth" replace/>}/>
