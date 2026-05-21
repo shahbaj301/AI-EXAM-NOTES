@@ -1,1 +1,1 @@
-export const serverUrl = "http://localhost:8000";
+export const serverUrl = "srv-d877j2cm0tmc739kfu5g";
