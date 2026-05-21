@@ -1,1 +1,1 @@
-export const serverUrl = "srv-d877j2cm0tmc739kfu5g";
+export const serverUrl = "https://ai-exam-notesserver-gu4q.onrender.com";
