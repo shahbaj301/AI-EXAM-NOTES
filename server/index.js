@@ -16,6 +16,12 @@ dotenv.config()
 
 
 const app=express();
+const allowedOrigins = [
+    "http://localhost:5173",
+    "https://ai-exam-notesclient.onrender.com",
+    "https://ai-exam-notesclients.onrender.com",
+    process.env.CLIENT_URL
+].filter(Boolean);
 
 
 app.post(
@@ -24,12 +30,17 @@ app.post(
     stripeWebhook
 );
 
-app.use(cors(
-    {origin:"https://ai-exam-notesclients.onrender.com",
-        credentials:true,
-        methods:["GET","POST","PUT","DELETE","OPTIONS"]
-    }
-))
+app.use(cors({
+    origin(origin, callback) {
+        if (!origin || allowedOrigins.includes(origin)) {
+            return callback(null, true);
+        }
+
+        return callback(new Error(`CORS blocked for origin: ${origin}`));
+    },
+    credentials:true,
+    methods:["GET","POST","PUT","DELETE","OPTIONS"]
+}))
 app.use(express.json())
 app.use(cookieParser())
 
